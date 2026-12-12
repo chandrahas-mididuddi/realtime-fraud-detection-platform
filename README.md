@@ -70,7 +70,7 @@ sub-100ms p99 inference API.
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/chandrahas748812-cmyk/realtime-fraud-detection-platform.git
+git clone https://github.com/chandrahas-mididuddi/realtime-fraud-detection-platform.git
 cd realtime-fraud-detection-platform
 
 # 2. Install dependencies
