@@ -16,3 +16,4 @@ kafka-python
 
 # Numerical utilities
 numpy
+streamlit>=1.36

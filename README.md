@@ -1,7 +1,7 @@
 # Real-Time Fraud Detection Platform
 
 
-> **Demo:** [DEMO.md](DEMO.md) · **Metrics:** [METRICS.md](METRICS.md) · ![Architecture](docs/architecture.svg)
+> **Live demo:** https://chandrahas-mididuddi.github.io/realtime-fraud-detection-platform/ · **Demo guide:** [DEMO.md](DEMO.md) · **Metrics:** [METRICS.md](METRICS.md) · ![Architecture](docs/architecture.svg)
 
 A portfolio-quality, end-to-end real-time fraud detection system for banking
 transactions. It ingests payment events as they happen, enriches them with

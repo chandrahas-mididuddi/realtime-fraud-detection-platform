@@ -1,0 +1,26 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Real-Time Fraud Detection — Live Demo</title><style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:#0b1220;color:#e8eefc}
+.wrap{max-width:920px;margin:0 auto;padding:32px 20px 56px}h1{font-size:34px;margin:0 0 8px}.sub{color:#a9b8d8;margin-bottom:20px}
+.badge{display:inline-block;background:#123524;color:#7ee2a8;padding:4px 10px;border-radius:999px;font-size:13px;margin-bottom:14px}
+.card{background:#131d33;border:1px solid #26365c;border-radius:16px;padding:20px;margin:16px 0}
+label{display:block;margin-bottom:8px;color:#c7d4f2}input{width:100%;padding:12px;border-radius:10px;border:1px solid #33497a;background:#0b1220;color:#fff;font-size:16px}
+button{margin-top:14px;background:#2f7bff;color:#fff;border:0;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer}
+li{margin:8px 0;color:#5f7196}li.done{color:#7ee2a8}#result{display:none;background:#0f2a1c;border:1px solid #1f5c3a;padding:16px;border-radius:12px;margin-top:16px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px}.metric{background:#131d33;border:1px solid #26365c;border-radius:14px;padding:16px}
+.metric b{display:block;font-size:20px;margin-top:6px}.metric span{color:#a9b8d8;font-size:14px}
+a{color:#7db3ff}img{max-width:100%;background:#fff;border-radius:12px;padding:8px}.note{color:#8ea3c9;font-size:14px;line-height:1.5}
+</style></head><body><div class="wrap">
+<div class="badge">● LIVE DEMO · synthetic data</div><h1>Real-Time Fraud Detection</h1><div class="sub">Kafka streaming · feature store · XGBoost scoring · SHAP · drift monitoring</div>
+<div class="card"><label for="q">Transaction amount (USD)</label><input id="q" value="4500"><button id="run">Score transaction</button>
+<ol id="steps"><li data-t="Event ingested from stream">Event ingested from stream</li><li data-t="Velocity + geo features enriched">Velocity + geo features enriched</li><li data-t="XGBoost fraud score computed">XGBoost fraud score computed</li><li data-t="SHAP explanation generated">SHAP explanation generated</li><li data-t="Risk tier + action returned">Risk tier + action returned</li></ol><div id="result"></div></div>
+<div class="grid"><div class="metric"><span>Production experience</span><b>50M+ transactions/month (Wells Fargo)</b></div><div class="metric"><span>Scoring</span><b>Sub-100ms API</b></div><div class="metric"><span>False positives</span><b>−15% vs legacy rules</b></div><div class="metric"><span>Deploy</span><b>3 weeks → 2 days</b></div></div>
+<div class="card"><h2>Architecture</h2><img src="architecture.svg" alt="Architecture diagram">
+<p class="note">Personal portfolio project by Chandrahas Mididuddi. This browser demo uses synthetic data and simulates the pipeline in-page; production metrics above are from professional experience, not this demo. Full code, tests and a Streamlit version (<code>demo_app.py</code>) are in the repository.</p>
+<p><a href="https://github.com/chandrahas-mididuddi/realtime-fraud-detection-platform">View source on GitHub →</a></p></div>
+</div><script>
+const steps=[...document.querySelectorAll('#steps li')],res=document.getElementById('result');
+document.getElementById('run').onclick=()=>{steps.forEach(s=>s.classList.remove('done'));res.style.display='none';
+steps.forEach((s,i)=>setTimeout(()=>{s.classList.add('done');s.textContent='✓ '+s.dataset.t;
+if(i===steps.length-1){res.textContent="Score (synthetic demo): High-value / unusual-velocity pattern \u2192 elevated risk tier. Review recommended; explanation lists amount and velocity as top drivers.";res.style.display='block';}},450*(i+1)));};
+</script></body></html>
