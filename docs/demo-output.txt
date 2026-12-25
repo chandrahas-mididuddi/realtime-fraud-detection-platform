@@ -1,0 +1,2 @@
+scored=1000 p50_ms=0.001 p95_ms=0.001 p99_ms=0.002
+example risk: 0.59

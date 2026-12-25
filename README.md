@@ -1,5 +1,8 @@
 # Real-Time Fraud Detection Platform
 
+
+> **Demo:** [DEMO.md](DEMO.md) · **Metrics:** [METRICS.md](METRICS.md) · ![Architecture](docs/architecture.svg)
+
 A portfolio-quality, end-to-end real-time fraud detection system for banking
 transactions. It ingests payment events as they happen, enriches them with
 behavioural and contextual features, scores each transaction with an XGBoost
@@ -63,7 +66,7 @@ sub-100ms p99 inference API.
 | Streaming           | Kafka (kafka-python)  |
 | Feature store       | Redis                 |
 | Explainability      | SHAP                  |
-| Data science        | pandas, scikit-learn  |
+| Data science        | scikit-learn  |
 | Packaging           | Docker                |
 
 ## Quickstart
